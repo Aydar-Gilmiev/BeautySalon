@@ -1,0 +1,10 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="BeautySalon.Clients">
+  <Grid RowDefinitions="Auto,*,Auto,Auto" RowSpacing="12">
+    <Grid ColumnDefinitions="*,220" ColumnSpacing="12"><TextBox Name="SearchBox" Watermark="Поиск по ФИО или телефону" TextChanged="Search_Changed" /><ComboBox Grid.Column="1" Name="SortBox" HorizontalAlignment="Stretch" SelectionChanged="Sort_Changed" /></Grid>
+    <DataGrid Grid.Row="1" Name="ItemsList" DoubleTapped="ItemsList_DoubleTapped"><DataGrid.Columns><DataGridTextColumn Header="ФИО" Binding="{Binding FullName, Mode=OneWay}" Width="*" />
+<DataGridTextColumn Header="Телефон" Binding="{Binding Phone, Mode=OneWay}" Width="*" />
+<DataGridTextColumn Header="Дополнительная информация" Binding="{Binding Notes, Mode=OneWay}" Width="*" /></DataGrid.Columns></DataGrid>
+    <TextBlock Grid.Row="2" Name="ErrorText" Foreground="#A01C2C" TextWrapping="Wrap" />
+    <StackPanel Grid.Row="3" Orientation="Horizontal" Spacing="10"><Button Content="Добавить" Classes="accent" Click="Add_Click" /><Button Content="Изменить" Click="Edit_Click" /><Button Content="Обновить" Click="Refresh_Click" /><Button Content="История посещений" Click="History_Click" /></StackPanel>
+  </Grid>
+</UserControl>

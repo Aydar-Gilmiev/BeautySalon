@@ -1,0 +1,32 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="BeautySalon.Appointments">
+  <Grid RowDefinitions="Auto,Auto,*,Auto,Auto" RowSpacing="12">
+    <Grid ColumnDefinitions="*,210,180" ColumnSpacing="10">
+      <TextBox Name="SearchBox" Watermark="Поиск по ФИО клиента" TextChanged="Search_Changed" />
+      <ComboBox Grid.Column="1" Name="EmployeeBox" HorizontalAlignment="Stretch" SelectionChanged="Filter_Changed">
+        <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding FullName}" /></DataTemplate></ComboBox.ItemTemplate>
+      </ComboBox>
+      <ComboBox Grid.Column="2" Name="StatusBox" HorizontalAlignment="Stretch" SelectionChanged="Filter_Changed" />
+    </Grid>
+    <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="12">
+      <CheckBox Name="AllDatesBox" Content="Все даты" IsChecked="True" IsCheckedChanged="AllDates_Changed" />
+      <CalendarDatePicker Name="DateBox" IsEnabled="False" SelectedDateChanged="Date_Changed" />
+    </StackPanel>
+    <DataGrid Grid.Row="2" Name="AppointmentsList" DoubleTapped="AppointmentsList_DoubleTapped">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="Дата" Binding="{Binding StartsAt, StringFormat='{}{0:dd.MM.yyyy}', Mode=OneWay}" Width="105" />
+        <DataGridTextColumn Header="С" Binding="{Binding StartsAt, StringFormat='{}{0:HH:mm}', Mode=OneWay}" Width="65" />
+        <DataGridTextColumn Header="До" Binding="{Binding EndsAt, StringFormat='{}{0:HH:mm}', Mode=OneWay}" Width="65" />
+        <DataGridTextColumn Header="Клиент" Binding="{Binding Client.FullName, Mode=OneWay}" Width="2*" />
+        <DataGridTextColumn Header="Мастер" Binding="{Binding Employee.FullName, Mode=OneWay}" Width="2*" />
+        <DataGridTextColumn Header="Услуга" Binding="{Binding Service.Name, Mode=OneWay}" Width="2*" />
+        <DataGridTextColumn Header="Статус" Binding="{Binding Status, Mode=OneWay}" Width="140" />
+        <DataGridTextColumn Header="Цена, ₽" Binding="{Binding Price, StringFormat='{}{0:N2}', Mode=OneWay}" Width="110" />
+      </DataGrid.Columns>
+    </DataGrid>
+    <TextBlock Grid.Row="3" Name="ErrorText" TextWrapping="Wrap" Foreground="#A01C2C" />
+    <StackPanel Grid.Row="4" Orientation="Horizontal" Spacing="10">
+      <Button Content="Новая запись" Click="Add_Click" Classes="accent" />
+      <Button Content="Изменить или отменить" Click="Edit_Click" /><Button Content="Обновить" Click="Refresh_Click" />
+    </StackPanel>
+  </Grid>
+</UserControl>

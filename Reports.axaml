@@ -1,0 +1,16 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="BeautySalon.Reports">
+  <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="16">
+    <StackPanel Orientation="Horizontal" Spacing="12">
+      <TextBlock Text="С" VerticalAlignment="Center" /><CalendarDatePicker Name="FromBox" Width="180" SelectedDateChanged="Period_Changed" />
+      <TextBlock Text="по" VerticalAlignment="Center" /><CalendarDatePicker Name="ToBox" Width="180" SelectedDateChanged="Period_Changed" />
+      <Button Content="Сформировать отчёт" Click="Create_Click" Classes="accent" />
+    </StackPanel>
+    <Border Grid.Row="1" Background="#F4EDF4" Padding="18"><TextBlock Name="SummaryText" Text="Выберите период и сформируйте отчёт." TextWrapping="Wrap" FontSize="18" /></Border>
+    <DataGrid Grid.Row="2" Name="ReportList"><DataGrid.Columns>
+      <DataGridTextColumn Header="Услуга" Binding="{Binding ServiceName, Mode=OneWay}" Width="*" />
+      <DataGridTextColumn Header="Завершённые посещения" Binding="{Binding Visits, Mode=OneWay}" Width="240" />
+      <DataGridTextColumn Header="Выручка, ₽" Binding="{Binding Revenue, StringFormat='{}{0:N2}', Mode=OneWay}" Width="200" />
+    </DataGrid.Columns></DataGrid>
+    <TextBlock Grid.Row="3" Name="ErrorText" Foreground="#A01C2C" TextWrapping="Wrap" />
+  </Grid>
+</UserControl>

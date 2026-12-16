@@ -1,0 +1,10 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="BeautySalon.ConfirmWindow" Title="Подтверждение" Width="480" SizeToContent="Height" CanResize="False" WindowStartupLocation="CenterOwner">
+  <StackPanel Margin="24" Spacing="18">
+    <TextBlock Name="MessageText" TextWrapping="Wrap" />
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+      <Button Content="Отмена" Click="Cancel_Click" IsCancel="True" />
+      <Button Content="Подтвердить" Click="Confirm_Click" Classes="accent" />
+    </StackPanel>
+  </StackPanel>
+</Window>

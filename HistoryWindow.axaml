@@ -1,0 +1,17 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="BeautySalon.HistoryWindow" Title="Салон красоты — история посещений" Width="1100" Height="620" MinWidth="900" MinHeight="500" WindowStartupLocation="CenterOwner">
+  <Grid RowDefinitions="Auto,*,Auto,Auto" Margin="24" RowSpacing="14">
+    <TextBlock Name="ClientText" FontSize="22" TextWrapping="Wrap" />
+    <DataGrid Grid.Row="1" Name="HistoryList"><DataGrid.Columns>
+      <DataGridTextColumn Header="Дата" Binding="{Binding StartsAt, StringFormat='{}{0:dd.MM.yyyy}', Mode=OneWay}" Width="110" />
+      <DataGridTextColumn Header="Начало" Binding="{Binding StartsAt, StringFormat='{}{0:HH:mm}', Mode=OneWay}" Width="80" />
+      <DataGridTextColumn Header="Конец" Binding="{Binding EndsAt, StringFormat='{}{0:HH:mm}', Mode=OneWay}" Width="80" />
+      <DataGridTextColumn Header="Мастер" Binding="{Binding Employee.FullName, Mode=OneWay}" Width="*" />
+      <DataGridTextColumn Header="Услуга" Binding="{Binding Service.Name, Mode=OneWay}" Width="*" />
+      <DataGridTextColumn Header="Статус" Binding="{Binding Status, Mode=OneWay}" Width="135" />
+      <DataGridTextColumn Header="Цена, ₽" Binding="{Binding Price, StringFormat='{}{0:N2}', Mode=OneWay}" Width="110" />
+    </DataGrid.Columns></DataGrid>
+    <TextBlock Grid.Row="2" Name="ErrorText" TextWrapping="Wrap" Foreground="#A01C2C" />
+    <Button Grid.Row="3" Content="Назад" Click="Back_Click" HorizontalAlignment="Right" IsCancel="True" />
+  </Grid>
+</Window>

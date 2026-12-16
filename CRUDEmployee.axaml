@@ -1,0 +1,14 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="BeautySalon.CRUDEmployee" Title="Салон красоты — мастера" Width="560" Height="620" MinWidth="480" MinHeight="500" WindowStartupLocation="CenterOwner">
+  <Grid RowDefinitions="*,Auto,Auto" Margin="24" RowSpacing="16">
+    <ScrollViewer><StackPanel Spacing="10"><TextBlock Text="ФИО" /><TextBox Name="FullNameBox" />
+<TextBlock Text="Специализация" /><TextBox Name="SpecializationBox" />
+<TextBlock Text="Телефон" /><TextBox Name="PhoneBox" /></StackPanel></ScrollViewer>
+    <TextBlock Grid.Row="1" Name="ErrorText" Foreground="#A01C2C" TextWrapping="Wrap" />
+    <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right">
+      <Button Name="DeleteButton" Content="Удалить" Click="Delete_Click" />
+      <Button Content="Назад" Click="Back_Click" IsCancel="True" />
+      <Button Content="Сохранить" Click="Save_Click" Classes="accent" />
+    </StackPanel>
+  </Grid>
+</Window>

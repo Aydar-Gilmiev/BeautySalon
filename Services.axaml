@@ -1,0 +1,11 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="BeautySalon.Services">
+  <Grid RowDefinitions="Auto,*,Auto,Auto" RowSpacing="12">
+    <TextBlock Text="Услуги" FontSize="22" />
+    <DataGrid Grid.Row="1" Name="ItemsList" DoubleTapped="ItemsList_DoubleTapped"><DataGrid.Columns><DataGridTextColumn Header="Название" Binding="{Binding Name, Mode=OneWay}" Width="*" />
+<DataGridTextColumn Header="Описание" Binding="{Binding Description, Mode=OneWay}" Width="*" />
+<DataGridTextColumn Header="Стоимость, ₽" Binding="{Binding Price, Mode=OneWay}" Width="*" />
+<DataGridTextColumn Header="Длительность, минут" Binding="{Binding DurationMinutes, Mode=OneWay}" Width="*" /></DataGrid.Columns></DataGrid>
+    <TextBlock Grid.Row="2" Name="ErrorText" Foreground="#A01C2C" TextWrapping="Wrap" />
+    <StackPanel Grid.Row="3" Orientation="Horizontal" Spacing="10"><Button Content="Добавить" Classes="accent" Click="Add_Click" /><Button Content="Изменить" Click="Edit_Click" /><Button Content="Обновить" Click="Refresh_Click" /></StackPanel>
+  </Grid>
+</UserControl>

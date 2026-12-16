@@ -1,0 +1,18 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="BeautySalon.Schedule">
+  <Grid RowDefinitions="Auto,*,Auto,Auto" RowSpacing="12">
+    <TextBlock Text="Рабочее расписание мастеров" FontSize="22" />
+    <DataGrid Grid.Row="1" Name="ScheduleList" DoubleTapped="ScheduleList_DoubleTapped">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="Мастер" Binding="{Binding Employee.FullName, Mode=OneWay}" Width="*" />
+        <DataGridTextColumn Header="Дата" Binding="{Binding WorkDate, StringFormat='{}{0:dd.MM.yyyy}', Mode=OneWay}" Width="180" />
+        <DataGridTextColumn Header="Начало" Binding="{Binding StartTime, StringFormat='{}{0:HH:mm}', Mode=OneWay}" Width="160" />
+        <DataGridTextColumn Header="Конец" Binding="{Binding EndTime, StringFormat='{}{0:HH:mm}', Mode=OneWay}" Width="160" />
+      </DataGrid.Columns>
+    </DataGrid>
+    <TextBlock Grid.Row="2" Name="ErrorText" TextWrapping="Wrap" Foreground="#A01C2C" />
+    <StackPanel Grid.Row="3" Orientation="Horizontal" Spacing="10">
+      <Button Content="Добавить рабочий день" Click="Add_Click" Classes="accent" />
+      <Button Content="Изменить" Click="Edit_Click" /><Button Content="Обновить" Click="Refresh_Click" />
+    </StackPanel>
+  </Grid>
+</UserControl>

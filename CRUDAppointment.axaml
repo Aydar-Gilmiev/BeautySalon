@@ -1,0 +1,20 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="BeautySalon.CRUDAppointment" Title="Салон красоты — запись" Width="600" Height="760" MinWidth="500" MinHeight="600" WindowStartupLocation="CenterOwner">
+  <Grid RowDefinitions="*,Auto,Auto" Margin="24" RowSpacing="14">
+    <ScrollViewer><StackPanel Spacing="9">
+      <TextBlock Text="Клиент" /><ComboBox Name="ClientBox" HorizontalAlignment="Stretch"><ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding FullName}" /></DataTemplate></ComboBox.ItemTemplate></ComboBox>
+      <TextBlock Text="Мастер" /><ComboBox Name="EmployeeBox" HorizontalAlignment="Stretch"><ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding FullName}" /></DataTemplate></ComboBox.ItemTemplate></ComboBox>
+      <TextBlock Text="Услуга" /><ComboBox Name="ServiceBox" SelectionChanged="Service_Changed" HorizontalAlignment="Stretch"><ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Name}" /></DataTemplate></ComboBox.ItemTemplate></ComboBox>
+      <TextBlock Name="ServiceInfoText" TextWrapping="Wrap" />
+      <TextBlock Text="Дата" /><CalendarDatePicker Name="DateBox" />
+      <TextBlock Text="Время начала" /><TimePicker Name="TimeBox" ClockIdentifier="24HourClock" />
+      <TextBlock Text="Статус" /><ComboBox Name="StatusBox" HorizontalAlignment="Stretch" />
+    </StackPanel></ScrollViewer>
+    <TextBlock Grid.Row="1" Name="ErrorText" TextWrapping="Wrap" Foreground="#A01C2C" />
+    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+      <Button Name="CancelButton" Content="Отменить запись" Click="Cancel_Click" />
+      <Button Content="Назад" Click="Back_Click" IsCancel="True" />
+      <Button Content="Сохранить" Click="Save_Click" Classes="accent" />
+    </StackPanel>
+  </Grid>
+</Window>

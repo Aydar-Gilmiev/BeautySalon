@@ -1,0 +1,8 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="BeautySalon.MainWindow" Title="Салон красоты" Width="1200" Height="800" MinWidth="1000" MinHeight="650">
+  <Grid RowDefinitions="Auto,Auto,*">
+    <Border Background="#F4EDF4" Padding="24,16"><TextBlock Text="Салон красоты" FontSize="26" FontWeight="Bold" /></Border>
+    <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8" Margin="24,12"><Button Content="Записи" Click="Appointments_Click" /><Button Content="Клиенты" Click="Clients_Click" /><Button Content="Мастера" Click="Employees_Click" /><Button Content="Услуги" Click="Services_Click" /><Button Content="Расписание" Click="Schedule_Click" /><Button Content="Отчёты" Click="Reports_Click" /></StackPanel>
+    <ContentControl Grid.Row="2" Name="MainControl" Margin="24,0,24,20" />
+  </Grid>
+</Window>
